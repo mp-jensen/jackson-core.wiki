@@ -5,9 +5,9 @@
 This set of features was added in Jackson 2.10, split off from earlier [JsonParser.Feature](JsonParser-Feature).
 It contains features that are only relevant and usable on JSON backend.
 
-Note: with 2.10 and later 2.x version there is overlap between new and old features: Jackson will keep "same" settings in sync so you can whichever; but recommendation is to use newer set of features to ease migration to 3.0.
+Note: with 2.10 and later 2.x version there is overlap between new and old features: Jackson will keep "same" settings in sync so you can use whichever; but recommendation is to use newer set of features to ease migration to 3.0.
 
-These features are set on ```Json Factory```, and in general cannot be dynamically changed after the first ```Json Parser``` has been created.
+These features are typically changed on the JsonFactory though they can be enabled/disabled on the JsonParser instances.
 
 All code examples will use a JsonFactory as defined here: 
 ```java
