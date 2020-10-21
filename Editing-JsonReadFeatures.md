@@ -7,11 +7,17 @@ It contains features that are only relevant and usable on JSON backend.
 
 Note: with 2.10 and later 2.x version there is overlap between new and old features: Jackson will keep "same" settings in sync so you can use whichever; but recommendation is to use newer set of features to ease migration to 3.0.
 
-These features are typically changed on the JsonFactory though they can be enabled/disabled on the JsonParser instances.
+These features can be modified when constructing ```JsonFactory``` or ```JsonMapper``` (or ```ObjectMapper``` since ```JsonMapper``` is a subtype of ```ObjectMapper```), or when creating ```ObjectReader``` instance.
 
-All code examples will use a JsonFactory as defined here: 
+All code examples begin with an enabled or disabled (depending on the default state) feature, constructed as follows (using ALLOW_JAVA_COMMENTS as example): 
 ```java
-JsonFactory jsonFactory = new JsonFactory();
+// Option 1, modifying when constructing JsonFactory
+JsonFactory f = JsonFactory.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
+// Option 2, modifying when constructing JsonMapper or ObjectMapper
+JsonMapper m = JsonMapper.builder.enable().build();
+ObjectMapper m = JsonMapper.builder().enable(JsonReadFeature.).build();
+// Option 3: defining when creating ObjectReader instance
+ObjectReader r = mapper.readerFor(MyType.class).with(JsonReadFeature.ALLOW_JAVA_COMMENTS);
 ```
 
 
