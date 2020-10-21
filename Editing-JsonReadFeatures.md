@@ -9,7 +9,7 @@ Note: with 2.10 and later 2.x version there is overlap between new and old featu
 
 These features can be modified when constructing ```JsonFactory``` or ```JsonMapper``` (or ```ObjectMapper``` since ```JsonMapper``` is a subtype of ```ObjectMapper```), or when creating ```ObjectReader``` instance.
 
-All code examples begin with an enabled or disabled (depending on the default state) feature, constructed as follows (using ALLOW_JAVA_COMMENTS as example): 
+All code examples begin with one of the following types with the example feature enabled, constructed as follows (using ALLOW_JAVA_COMMENTS as example): 
 ```java
 // Option 1, modifying when constructing JsonFactory
 JsonFactory f = JsonFactory.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
