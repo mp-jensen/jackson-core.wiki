@@ -13,9 +13,9 @@ All code examples begin with an enabled or disabled (depending on the default st
 ```java
 // Option 1, modifying when constructing JsonFactory
 JsonFactory f = JsonFactory.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
-// Option 2, modifying when constructing JsonMapper or ObjectMapper
-JsonMapper m = JsonMapper.builder.enable().build();
-ObjectMapper m = JsonMapper.builder().enable(JsonReadFeature.).build();
+// Option 2, modifying when constructing JsonMapper or base type ObjectMapper
+JsonMapper m = JsonMapper.builder.enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
+ObjectMapper m = JsonMapper.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
 // Option 3: defining when creating ObjectReader instance
 ObjectReader r = mapper.readerFor(MyType.class).with(JsonReadFeature.ALLOW_JAVA_COMMENTS);
 ```
