@@ -30,6 +30,15 @@ Settings can be divided in couple of loose categories, as follows.
 * **ALLOW_JAVA_COMMENTS** (default: false) (for textual formats with concept of comments)
     * Enabling the feature allows recognition and handling of "C comments" (/* ... */) and "C++ comments" (// ....)
     * Maps to ```JsonParser.Feature.ALLOW_COMMENTS``` (note naming difference!)
+    * When interpreting the following: 
+      ```String exampleText = "{/*this is a comment*/ \"name\":\"Jane", \"location\":\"North Pole\" //another comment\n}"```
+      With the following code:
+      ```exampleOutput = objectReader.readValue(exampleText);```
+      Default behavior:
+      _com.fasterxml.jackson.core.JsonParseException: Unexpected character('/' (code 47)): maybe a (non-standard) comment? ..._
+      Behavior with ALLOW_JAVA_COMMENTS enabled:
+      _no errors, both comments are ignored_
+Default behavior: 
 * **ALLOW_YAML_COMMENTS** (default: false)
     * For JSON: enabling the feature allows recognition and handling of "hash comments" (# .... )
     * Maps to ```JsonParser.Feature.ALLOW_YAML_COMMENTS```
