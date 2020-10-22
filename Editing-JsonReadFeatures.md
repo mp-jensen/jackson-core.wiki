@@ -38,7 +38,6 @@ Settings can be divided in couple of loose categories, as follows.
       _com.fasterxml.jackson.core.JsonParseException: Unexpected character('/' (code 47)): maybe a (non-standard) comment? ..._
       Behavior with ALLOW_JAVA_COMMENTS enabled:
       _no errors, both comments are ignored_
-Default behavior: 
 * **ALLOW_YAML_COMMENTS** (default: false)
     * For JSON: enabling the feature allows recognition and handling of "hash comments" (# .... )
     * Maps to ```JsonParser.Feature.ALLOW_YAML_COMMENTS```
