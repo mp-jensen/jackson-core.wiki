@@ -31,6 +31,7 @@ Settings can be divided in couple of loose categories, as follows.
     * Enabling the feature allows recognition and handling of "C comments" (/* ... */) and "C++ comments" (// ....)
     * Maps to ```JsonParser.Feature.ALLOW_COMMENTS``` (note naming difference!)
     * When interpreting the following: 
+      
       ```String exampleText = "{/*this is a comment*/ \"name\":\"Jane", \"location\":\"North Pole\" //another comment\n}"```
       With the following code:
       ```exampleOutput = objectReader.readValue(exampleText);```
