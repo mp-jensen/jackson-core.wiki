@@ -13,7 +13,7 @@ These features can be modified when constructing ```JsonFactory``` or ```JsonMap
 // Option 1, modifying when constructing JsonFactory
 JsonFactory f = JsonFactory.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
 // Option 2, modifying when constructing JsonMapper or base type ObjectMapper
-JsonMapper m = JsonMapper.builder.enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
+JsonMapper m = JsonMapper.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
 ObjectMapper m = JsonMapper.builder().enable(JsonReadFeature.ALLOW_JAVA_COMMENTS).build();
 // Option 3: defining when creating ObjectReader instance
 ObjectReader r = mapper.readerFor(MyType.class).with(JsonReadFeature.ALLOW_JAVA_COMMENTS);
