@@ -12,12 +12,23 @@ These features can be modified when constructing ```JsonFactory``` or ```JsonMap
 
 ```java
 // Option 1, modifying when constructing JsonFactory
-JsonFactory f = JsonFactory.builder().enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS).disable(JsonWriteFeature.QUOTE_FIELD_NAMES).build();
+JsonFactory f = JsonFactory.builder()
+   .enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS)
+   .disable(JsonWriteFeature.QUOTE_FIELD_NAMES)
+   .build();
 // Option 2, modifying when constructing JsonMapper or base type ObjectMapper
-JsonMapper m = JsonMapper.builder.enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS).disable(JsonWriteFeature.QUOTE_FIELD_NAMES).build();
-ObjectMapper m = JsonMapper.builder().enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS).disable(JsonWriteFeature.QUOTE_FIELD_NAMES).build();
-// Option 3: defining when creating ObjectReader instance
-ObjectReader r = mapper.writer().with(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS).without(JsonWriteFeature.QUOTE_FIELD_NAMES);
+JsonMapper m = JsonMapper.builder()
+   .enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS)
+   .disable(JsonWriteFeature.QUOTE_FIELD_NAMES)
+   .build();
+ObjectMapper m = JsonMapper.builder()
+   .enable(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS)
+   .disable(JsonWriteFeature.QUOTE_FIELD_NAMES)
+   .build();
+// Option 3: defining when creating ObjectWriter instance
+ObjectWriter r = mapper.writer()
+   .with(JsonWriteFeature.WRITE_NUMBERS_AS_STRINGS)
+   .without(JsonWriteFeature.QUOTE_FIELD_NAMES);
 ```
 
 ## Features
